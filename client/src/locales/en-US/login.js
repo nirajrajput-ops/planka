@@ -11,6 +11,10 @@ export default {
       invalidEmailOrUsername: 'Invalid e-mail or username',
       invalidPassword: 'Invalid password',
       invalidTotpCode: 'Invalid TOTP or recovery code',
+      invalidTotpCodeWithAttemptsRemaining_one:
+        'Invalid TOTP or recovery code. {{count}} attempt remaining.',
+      invalidTotpCodeWithAttemptsRemaining_other:
+        'Invalid TOTP or recovery code. {{count}} attempts remaining.',
       logIn_title: 'Log In',
       noInternetConnection: 'No internet connection',
       or: 'Or',
@@ -18,6 +22,7 @@ export default {
       password: 'Password',
       poweredByPlanka: 'Powered by <1>PLANKA</1>',
       serverConnectionFailed: 'Server connection failed',
+      totpAttemptsExhausted: 'Too many invalid codes. Please log in again.',
       totpSessionExpired: 'TOTP session expired. Please log in again.',
       trustThisBrowser: 'Trust this browser for 30 days',
       twoFactorRequired_title: 'Two-Factor Authentication Required',

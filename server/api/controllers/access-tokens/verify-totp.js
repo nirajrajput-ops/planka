@@ -62,6 +62,9 @@ const Errors = {
   INVALID_TOTP_CODE: {
     invalidTotpCode: 'Invalid TOTP code',
   },
+  TOTP_ATTEMPTS_EXHAUSTED: {
+    totpAttemptsExhausted: 'TOTP attempts exhausted',
+  },
 };
 
 const setTrustDeviceCookie = (response, plainToken) => {
@@ -98,6 +101,9 @@ module.exports = {
     },
     invalidTotpCode: {
       responseType: 'forbidden',
+    },
+    totpAttemptsExhausted: {
+      responseType: 'unauthorized',
     },
   },
 
@@ -172,7 +178,18 @@ module.exports = {
         sails.log.warn(`TOTP attempts exhausted, dropping session (IP: ${remoteAddress})`);
         await Session.qm.deleteOneById(session.id);
 
-        throw Errors.INVALID_PENDING_TOKEN;
+        throw Errors.TOTP_ATTEMPTS_EXHAUSTED;
+      }
+
+      if (row) {
+        // The session is dropped only when the count goes past the limit, and the
+        // code on that try is still checked first, so it counts as a try too.
+        throw {
+          invalidTotpCode: {
+            message: Errors.INVALID_TOTP_CODE.invalidTotpCode,
+            attemptsRemaining: sails.config.custom.totpMaxAttempts - row.pending_token_attempts + 1,
+          },
+        };
       }
 
       throw Errors.INVALID_TOTP_CODE;

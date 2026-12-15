@@ -20,7 +20,17 @@ const sanitizeCode = (value) => value.replace(/\s+/g, '').toLowerCase();
 const createMessage = (error) => {
   if (!error) return null;
   if (error.message === 'Invalid TOTP code') {
+    if (typeof error.attemptsRemaining === 'number') {
+      return {
+        type: 'error',
+        content: 'common.invalidTotpCodeWithAttemptsRemaining',
+        values: { count: error.attemptsRemaining },
+      };
+    }
     return { type: 'error', content: 'common.invalidTotpCode' };
+  }
+  if (error.message === 'TOTP attempts exhausted') {
+    return { type: 'error', content: 'common.totpAttemptsExhausted' };
   }
   if (error.message === 'Invalid pending token') {
     return { type: 'error', content: 'common.totpSessionExpired' };
@@ -73,7 +83,7 @@ const TotpChallengeModal = React.memo(() => {
             {...{
               [message.type]: true,
             }}
-            content={t(message.content)}
+            content={t(message.content, message.values)}
           />
         )}
         <Form onSubmit={handleSubmit}>
