@@ -10,7 +10,8 @@ export default {
       invalidCredentials: 'Invalid credentials',
       invalidEmailOrUsername: 'Invalid e-mail or username',
       invalidPassword: 'Invalid password',
-      invalidTotpCode: 'Invalid TOTP or recovery code',
+      invalidTotpCode:
+        'Invalid authentication code. Enter the current 6-digit code from your authenticator app, or use a recovery code.',
       logIn_title: 'Log In',
       noInternetConnection: 'No internet connection',
       or: 'Or',
@@ -18,9 +19,10 @@ export default {
       password: 'Password',
       poweredByPlanka: 'Powered by <1>PLANKA</1>',
       serverConnectionFailed: 'Server connection failed',
-      totpSessionExpired: 'TOTP session expired. Please log in again.',
+      totpSessionExpired:
+        'This verification step has expired. Select "Cancel and close", then log in again.',
       trustThisBrowser: 'Trust this browser for 30 days',
-      twoFactorRequired_title: 'Two-Factor Authentication Required',
+      twoFactorRequired_title: 'Enter Your Authentication Code',
       unknownError: 'Unknown error, try again later',
       usernameAlreadyInUse: 'Username already in use',
       whoops_title: 'Whoops!',

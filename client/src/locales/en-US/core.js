@@ -166,7 +166,8 @@ export default {
       enterTotpOrRecoveryCode:
         'Enter the 6-digit code from your authenticator app, or one of your recovery codes (xxxxx-xxxxx).',
       expires: 'Expires',
-      invalidTotpCode: 'Invalid TOTP or recovery code',
+      invalidTotpCode:
+        'Invalid authentication code. Enter the current 6-digit code from your authenticator app, or use a recovery code.',
       lastUsed: 'Last used',
       never: 'Never',
       noTrustedDevices: 'No trusted devices.',
