@@ -7,6 +7,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Button, Checkbox, Form, Message, Modal } from 'semantic-ui-react';
+import { useDidUpdate, usePrevious } from '../../../lib/hooks';
 import { Input } from '../../../lib/custom-ui';
 
 import selectors from '../../../selectors';
@@ -35,6 +36,7 @@ const TotpChallengeModal = React.memo(() => {
 
   const dispatch = useDispatch();
   const [t] = useTranslation();
+  const wasSubmitting = usePrevious(isSubmitting);
 
   const [code, setCode] = useState('');
   const [trustDevice, setTrustDevice] = useState(false);
@@ -62,6 +64,14 @@ const TotpChallengeModal = React.memo(() => {
   const handleTrustDeviceChange = useCallback((_, { checked }) => {
     setTrustDevice(checked);
   }, []);
+
+  useDidUpdate(() => {
+    if (wasSubmitting && !isSubmitting && error && error.message === 'Invalid TOTP code') {
+      setCode('');
+
+      if (codeFieldRef.current) codeFieldRef.current.focus();
+    }
+  }, [isSubmitting, wasSubmitting, error]);
 
   return (
     <Modal open centered size="tiny" closeOnDimmerClick={false} closeOnEscape={false}>
