@@ -3,7 +3,7 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Button, Checkbox, Form, Message, Modal } from 'semantic-ui-react';
@@ -41,6 +41,19 @@ const TotpChallengeModal = React.memo(() => {
   const [codeFieldRef, handleCodeFieldRef] = useNestedRef('inputRef');
 
   const message = useMemo(() => createMessage(error), [error]);
+
+  // A rejected code is useless: empty the field and refocus it for the next try.
+  useEffect(() => {
+    if (!error) {
+      return;
+    }
+
+    setCode('');
+
+    if (codeFieldRef.current) {
+      codeFieldRef.current.focus();
+    }
+  }, [error, codeFieldRef]);
 
   const handleSubmit = useCallback(() => {
     const trimmed = sanitizeCode(code);
