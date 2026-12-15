@@ -61,6 +61,18 @@ const createMessage = (error) => {
         type: 'error',
         content: 'common.usernameAlreadyInUse',
       };
+    case 'Invalid pending token':
+      if (error.step === AccessTokenSteps.VERIFY_TOTP) {
+        return {
+          type: 'error',
+          content: 'common.totpSessionExpired',
+        };
+      }
+
+      return {
+        type: 'warning',
+        content: 'common.unknownError',
+      };
     case 'Active users limit reached':
       return {
         type: 'error',
