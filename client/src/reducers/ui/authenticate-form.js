@@ -88,6 +88,16 @@ export default (state = initialState, { type, payload }) => {
         },
       };
     case ActionTypes.TOTP_VERIFY__FAILURE:
+      if (payload.error && payload.error.message === 'Invalid pending token') {
+        return {
+          ...initialState,
+          error: {
+            ...payload.error,
+            step: AccessTokenSteps.VERIFY_TOTP,
+          },
+        };
+      }
+
       return {
         ...state,
         totpForm: {
